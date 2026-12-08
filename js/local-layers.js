@@ -1447,7 +1447,7 @@ export const LOCAL_LAYERS = [
     "category": "Land Cover & Degradation",
     "type": "raster",
     "geometryType": "raster",
-    "url": "assets/rasters/land_degradation.png",
+    "url": "assets/rasters/land_degradation.png?v=7",
     "coordinates": [
       [
         77.512379,
@@ -1511,11 +1511,15 @@ export const LOCAL_LAYERS = [
           "color": "#dc2626"
         },
         {
+          "label": "Water logging -Surface ponding - Seasonal",
+          "color": "#0ea5e9"
+        },
+        {
           "label": "Anthropogenic -Brick kiln",
           "color": "#be123c"
         },
         {
-          "label": "No Apparent Degradation / Other",
+          "label": "No Apparent Degradation / Non-Degraded",
           "color": "#bbf7d0"
         }
       ]
