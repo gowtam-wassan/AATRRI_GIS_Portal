@@ -2,12 +2,12 @@
  * Main application bootstrap for the Geospatial Web GIS Portal.
  */
 
-import { checkHealth } from "./api.js";
+import { checkHealth } from "./api.js?v=6";
 import { AreaSelectionManager } from "./area-selection.js";
 import { initBasemapSwitcher } from "./basemaps.js";
 import { DrawingManager } from "./drawing.js";
 import { initExportPanel } from "./export.js";
-import { LayerCatalog } from "./layer-catalog.js";
+import { LayerCatalog } from "./layer-catalog.js?v=6";
 import { LayerManager } from "./layer-manager.js";
 import { LocationFilter } from "./location-filter.js";
 import { initMap } from "./map.js";
@@ -121,6 +121,18 @@ function formatFeaturePopup(layerId, props) {
     add("Lithology", "lithologic");
     add("Formation", "formation");
     add("Age", "age");
+  } else if (layerId.includes("geology")) {
+    add("Supergroup", "supergroup");
+    add("Group", "group_");
+    add("Stratigraphy", "stratigrap_new");
+    add("Age", "age");
+  } else if (layerId.includes("geomorphology")) {
+    add("Landform", "descriptio");
+    add("Code", "GEOMORPHOL");
+  } else if (layerId.includes("lineaments")) {
+    add("Type", "l2descript");
+    add("Category", "l1descript");
+    add("Form", "lineament_form");
   } else if (layerId.includes("drainage_network")) {
     add("Strahler Order", "strahler");
     add("Upstream (km²)", "upstream_km2");

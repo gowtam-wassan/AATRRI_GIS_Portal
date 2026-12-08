@@ -7,7 +7,8 @@ export const LOCAL_CATEGORIES = [
   "Land Cover & Degradation",
   "Soil Properties",
   "Hydrology & Water",
-  "Hydrogeology & Geology"
+  "Hydrogeology & Geology",
+  "Rainfall"
 ];
 
 export const LOCAL_LAYERS = [
@@ -20,49 +21,21 @@ export const LOCAL_LAYERS = [
     "url": "data/AATRRI_Village.geojson",
     "description": "Village administrative boundaries with census, water infrastructure, and land-use attributes.",
     "default_visible": true,
-    "opacity": 0.95,
+    "opacity": 1,
     "crs": "EPSG:4326",
     "labelField": "village",
     "style": {
-      "mode": "categorized",
+      "mode": "single",
       "noFill": true,
-      "property": "state_name",
-      "categories": [
-        {
-          "value": "Jharkhand",
-          "label": "Jharkhand",
-          "color": "#3b82f6"
-        },
-        {
-          "value": "Maharashtra",
-          "label": "Maharashtra",
-          "color": "#f59e0b"
-        },
-        {
-          "value": "Telangana",
-          "label": "Telangana",
-          "color": "#22c55e"
-        }
-      ],
-      "defaultColor": "#38bdf8",
+      "color": "#ffffff",
       "outlineColor": "#ffffff",
-      "outlineWidth": 2.5
+      "outlineWidth": 3.5
     },
     "legend": {
       "items": [
         {
-          "label": "Jharkhand Villages",
-          "color": "#2563eb",
-          "stroke": "#ffffff"
-        },
-        {
-          "label": "Maharashtra Villages",
-          "color": "#d97706",
-          "stroke": "#ffffff"
-        },
-        {
-          "label": "Telangana Villages",
-          "color": "#16a34a",
+          "label": "Village Boundary",
+          "color": "transparent",
           "stroke": "#ffffff"
         }
       ]
@@ -202,20 +175,21 @@ export const LOCAL_LAYERS = [
     "url": "data/Vector/Watersheds.geojson",
     "description": "Delineated micro-watershed boundaries.",
     "default_visible": false,
-    "opacity": 0.35,
+    "opacity": 0.9,
     "crs": "EPSG:4326",
     "style": {
       "mode": "single",
-      "color": "#fb9a99",
-      "outlineColor": "#b91c1c",
-      "outlineWidth": 1.2
+      "noFill": true,
+      "color": "#ef4444",
+      "outlineColor": "#ef4444",
+      "outlineWidth": 1.8
     },
     "legend": {
       "items": [
         {
-          "label": "Micro-Watershed",
-          "color": "#fb9a99",
-          "stroke": "#b91c1c"
+          "label": "Micro-Watershed Boundary",
+          "color": "transparent",
+          "stroke": "#ef4444"
         }
       ]
     }
@@ -1066,6 +1040,337 @@ export const LOCAL_LAYERS = [
     }
   },
   {
+    "id": "geology",
+    "name": "Geology",
+    "category": "Hydrogeology & Geology",
+    "type": "vector",
+    "geometryType": "polygon",
+    "url": "data/Vector/Geology.geojson",
+    "description": "Geological supergroups styled from Geology.qml.",
+    "default_visible": false,
+    "opacity": 0.55,
+    "crs": "EPSG:4326",
+    "style": {
+      "mode": "categorized",
+      "property": "supergroup",
+      "categories": [
+        {
+          "value": "DECCAN TRAP",
+          "label": "DECCAN TRAP",
+          "color": "#4dd672"
+        },
+        {
+          "value": "GONDWANA",
+          "label": "GONDWANA",
+          "color": "#d843b0"
+        },
+        {
+          "value": "PENINSULAR GNEISSIC COMPLEX",
+          "label": "PENINSULAR GNEISSIC COMPLEX",
+          "color": "#6e8cef"
+        },
+        {
+          "value": "NULL",
+          "label": "NULL",
+          "color": "#d3a613"
+        }
+      ],
+      "defaultColor": "#94a3b8",
+      "outlineColor": "#1e293b",
+      "outlineWidth": 0.8
+    },
+    "legend": {
+      "items": [
+        {
+          "label": "DECCAN TRAP",
+          "color": "#4dd672",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "GONDWANA",
+          "color": "#d843b0",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "PENINSULAR GNEISSIC COMPLEX",
+          "color": "#6e8cef",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "NULL",
+          "color": "#d3a613",
+          "stroke": "#1e293b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "geomorphology",
+    "name": "Geomorphology",
+    "category": "Hydrogeology & Geology",
+    "type": "vector",
+    "geometryType": "polygon",
+    "url": "data/Vector/Geomorphology.geojson",
+    "description": "Geomorphological landforms styled from Geomorphology_AATRRI.qml.",
+    "default_visible": false,
+    "opacity": 0.55,
+    "crs": "EPSG:4326",
+    "style": {
+      "mode": "categorized",
+      "property": "descriptio",
+      "categories": [
+        {
+          "value": "Active Flood Plain",
+          "label": "Active Flood Plain",
+          "color": "#a869d7"
+        },
+        {
+          "value": "Active Quarry",
+          "label": "Active Quarry",
+          "color": "#c6d059"
+        },
+        {
+          "value": "Anthropogenic unclassified terrain",
+          "label": "Anthropogenic unclassified terrain",
+          "color": "#ea8c3e"
+        },
+        {
+          "value": "Dam and Reservoir",
+          "label": "Dam and Reservoir",
+          "color": "#30e534"
+        },
+        {
+          "value": "Low Dissected Denudational Hills and Valleys",
+          "label": "Low Dissected Denudational Hills and Valleys",
+          "color": "#e4bd3e"
+        },
+        {
+          "value": "Low Dissected Structural Hills and Valleys",
+          "label": "Low Dissected Structural Hills and Valleys",
+          "color": "#77d2d0"
+        },
+        {
+          "value": "Low Dissected Structural Lower Plateau",
+          "label": "Low Dissected Structural Lower Plateau",
+          "color": "#1a5dc8"
+        },
+        {
+          "value": "Moderately Dissected Denudational Hills and Valleys",
+          "label": "Moderately Dissected Denudational Hills and Valleys",
+          "color": "#d45b71"
+        },
+        {
+          "value": "Moderately Dissected Denudational Lower Plateau",
+          "label": "Moderately Dissected Denudational Lower Plateau",
+          "color": "#7b59e4"
+        },
+        {
+          "value": "Moderately Dissected Structural Hills and Valleys",
+          "label": "Moderately Dissected Structural Hills and Valleys",
+          "color": "#3e4af0"
+        },
+        {
+          "value": "Moderately Dissected Structural Lower Plateau",
+          "label": "Moderately Dissected Structural Lower Plateau",
+          "color": "#ed7361"
+        },
+        {
+          "value": "Older Flood Plain",
+          "label": "Older Flood Plain",
+          "color": "#dd65c7"
+        },
+        {
+          "value": "Pediment Pediplain Complex",
+          "label": "Pediment Pediplain Complex",
+          "color": "#ef489c"
+        },
+        {
+          "value": "Pond",
+          "label": "Pond",
+          "color": "#be38d3"
+        },
+        {
+          "value": "River",
+          "label": "River",
+          "color": "#a1e240"
+        },
+        {
+          "value": "WatBod - Lake",
+          "label": "WatBod - Lake",
+          "color": "#57e21b"
+        },
+        {
+          "value": "Waterbodies - unclassified",
+          "label": "Waterbodies - unclassified",
+          "color": "#71df97"
+        },
+        {
+          "value": "Younger Alluvial Plain",
+          "label": "Younger Alluvial Plain",
+          "color": "#31a2d3"
+        },
+        {
+          "value": "NULL",
+          "label": "NULL",
+          "color": "#84ecc9"
+        }
+      ],
+      "defaultColor": "#94a3b8",
+      "outlineColor": "#334155",
+      "outlineWidth": 0.5
+    },
+    "legend": {
+      "items": [
+        {
+          "label": "Active Flood Plain",
+          "color": "#a869d7",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Active Quarry",
+          "color": "#c6d059",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Anthropogenic unclassified terrain",
+          "color": "#ea8c3e",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Dam and Reservoir",
+          "color": "#30e534",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Low Dissected Denudational Hills and Valleys",
+          "color": "#e4bd3e",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Low Dissected Structural Hills and Valleys",
+          "color": "#77d2d0",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Low Dissected Structural Lower Plateau",
+          "color": "#1a5dc8",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Moderately Dissected Denudational Hills and Valleys",
+          "color": "#d45b71",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Moderately Dissected Denudational Lower Plateau",
+          "color": "#7b59e4",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Moderately Dissected Structural Hills and Valleys",
+          "color": "#3e4af0",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Moderately Dissected Structural Lower Plateau",
+          "color": "#ed7361",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Older Flood Plain",
+          "color": "#dd65c7",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Pediment Pediplain Complex",
+          "color": "#ef489c",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Pond",
+          "color": "#be38d3",
+          "stroke": "#334155"
+        },
+        {
+          "label": "River",
+          "color": "#a1e240",
+          "stroke": "#334155"
+        },
+        {
+          "label": "WatBod - Lake",
+          "color": "#57e21b",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Waterbodies - unclassified",
+          "color": "#71df97",
+          "stroke": "#334155"
+        },
+        {
+          "label": "Younger Alluvial Plain",
+          "color": "#31a2d3",
+          "stroke": "#334155"
+        },
+        {
+          "label": "NULL",
+          "color": "#84ecc9",
+          "stroke": "#334155"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lineaments",
+    "name": "Lineaments",
+    "category": "Hydrogeology & Geology",
+    "type": "vector",
+    "geometryType": "line",
+    "url": "data/Vector/Lineaments.geojson",
+    "description": "Structural lineaments styled from Lineaments.qml.",
+    "default_visible": false,
+    "opacity": 0.95,
+    "crs": "EPSG:4326",
+    "style": {
+      "mode": "categorized",
+      "property": "l2descript",
+      "categories": [
+        {
+          "value": "Axial trace of fold",
+          "label": "Axial trace of fold",
+          "color": "#ea34d8"
+        },
+        {
+          "value": "Joint/Fracture",
+          "label": "Joint/Fracture",
+          "color": "#43ca4f"
+        },
+        {
+          "value": "Shear zone",
+          "label": "Shear zone",
+          "color": "#678fcb"
+        }
+      ],
+      "defaultColor": "#f43f5e",
+      "lineWidth": 2.2
+    },
+    "legend": {
+      "items": [
+        {
+          "label": "Axial trace of fold",
+          "color": "#ea34d8"
+        },
+        {
+          "label": "Joint/Fracture",
+          "color": "#43ca4f"
+        },
+        {
+          "label": "Shear zone",
+          "color": "#678fcb"
+        }
+      ]
+    }
+  },
+  {
     "id": "lulc",
     "name": "LULC (Land Use / Land Cover)",
     "category": "Land Cover & Degradation",
@@ -1166,30 +1471,58 @@ export const LOCAL_LAYERS = [
     "legend": {
       "items": [
         {
-          "label": "1 (1.0)",
-          "color": "#440154"
+          "label": "Others -RiverineSands/Sea Ingress etc",
+          "color": "#94a3b8"
         },
         {
-          "label": "31 (30.6)",
-          "color": "#3d4e8a"
+          "label": "Water Erosion -Sheet erosion - Slight",
+          "color": "#fde047"
         },
         {
-          "label": "63 (62.8)",
-          "color": "#218e8d"
+          "label": "Anthropogenic -Mining and dump areas",
+          "color": "#a855f7"
         },
         {
-          "label": "95 (94.9)",
-          "color": "#5ac864"
+          "label": "Water Erosion -Sheet erosion - Moderate",
+          "color": "#fb923c"
         },
         {
-          "label": "127 (127.0)",
-          "color": "#fde725"
+          "label": "Salinisation / Alkalisation -Sodic -  Moderate",
+          "color": "#f472b6"
+        },
+        {
+          "label": "Water Erosion -Sheet erosion - Severe",
+          "color": "#ef4444"
+        },
+        {
+          "label": "Salinisation / Alkalisation -Sodic -  Slight",
+          "color": "#f9a8d4"
+        },
+        {
+          "label": "Others -Barren rocky / Stony waste",
+          "color": "#78716c"
+        },
+        {
+          "label": "Water Erosion -Gullies",
+          "color": "#b91c1c"
+        },
+        {
+          "label": "Water Erosion -Rills",
+          "color": "#dc2626"
+        },
+        {
+          "label": "Anthropogenic -Brick kiln",
+          "color": "#be123c"
+        },
+        {
+          "label": "No Apparent Degradation / Other",
+          "color": "#bbf7d0"
         }
       ]
     },
     "default_visible": false,
     "cogUrl": "../Raster/COG/Land_Degradiation.tif",
-    "description": "Styled raster layer (Land Degradation) rendered from QGIS QML / VAT attribute table (COG available)."
+    "description": "Land degradation classes styled from Land_degradtion.vat.dbf."
   },
   {
     "id": "soil_depth",
@@ -1394,19 +1727,19 @@ export const LOCAL_LAYERS = [
           "color": "#808080"
         },
         {
-          "label": "Level to very gently sloping Nearly level (0–1%), very gently sloping (1–3%)",
+          "label": "Level to very gently sloping Nearly level (0\u20131%), very gently sloping (1\u20133%)",
           "color": "#1a9850"
         },
         {
-          "label": "Gently sloping 3–8%",
+          "label": "Gently sloping 3\u20138%",
           "color": "#91cf60"
         },
         {
-          "label": "Moderately sloping 8–15%",
+          "label": "Moderately sloping 8\u201315%",
           "color": "#ffffbf"
         },
         {
-          "label": "Steep sloping Moderately steep (15–30%), steeply sloping (above 30%)",
+          "label": "Steep sloping Moderately steep (15\u201330%), steeply sloping (above 30%)",
           "color": "#fc8d59"
         }
       ]
@@ -1465,5 +1798,162 @@ export const LOCAL_LAYERS = [
     "default_visible": false,
     "cogUrl": "../Raster/COG/Soil_Texture.tif",
     "description": "Styled raster layer (Soil Texture) rendered from QGIS QML / VAT attribute table (COG available)."
+  },
+  {
+    "id": "annual_mean_mm",
+    "name": "Annual Mean Rainfall (mm)",
+    "category": "Rainfall",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/annual_mean_mm.png",
+    "coordinates": [
+      [
+        77.5126,
+        22.61451
+      ],
+      [
+        86.8901,
+        22.61451
+      ],
+      [
+        86.8901,
+        17.52451
+      ],
+      [
+        77.5126,
+        17.52451
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "default_visible": false,
+    "cogUrl": "../Raster/COG/annual_mean_mm.tif",
+    "description": "Styled rainfall raster (Annual Mean Rainfall (mm)) rendered from annual_mean_mm.qml (COG available).",
+    "legend": {
+      "items": [
+        {
+          "label": "834.0 to 1029.0",
+          "color": "#eef8b3"
+        },
+        {
+          "label": "1029.0 to 1224.0",
+          "color": "#75c9bd"
+        },
+        {
+          "label": "1224.0 to 1419.0",
+          "color": "#1f7db6"
+        },
+        {
+          "label": "1419.0 to 1614.0",
+          "color": "#13266f"
+        }
+      ]
+    }
+  },
+  {
+    "id": "annual_trend_mm_per_yr",
+    "name": "Annual Rainfall Trend (mm/yr)",
+    "category": "Rainfall",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/annual_trend_mm_per_yr.png",
+    "coordinates": [
+      [
+        77.5126,
+        22.61451
+      ],
+      [
+        86.8901,
+        22.61451
+      ],
+      [
+        86.8901,
+        17.52451
+      ],
+      [
+        77.5126,
+        17.52451
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "default_visible": false,
+    "cogUrl": "../Raster/COG/annual_trend_mm_per_yr.tif",
+    "description": "Styled rainfall raster (Annual Rainfall Trend (mm/yr)) rendered from annual_trend_mm_per_yr.qml (COG available).",
+    "legend": {
+      "items": [
+        {
+          "label": "-15 to -10",
+          "color": "#804a09"
+        },
+        {
+          "label": "-10 to -5",
+          "color": "#cea053"
+        },
+        {
+          "label": "-5 to 0",
+          "color": "#f6eacb"
+        },
+        {
+          "label": "0 to 5",
+          "color": "#ceece8"
+        },
+        {
+          "label": "5 to 10",
+          "color": "#58b0a7"
+        },
+        {
+          "label": "10 to 15",
+          "color": "#015d54"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dryspell_10d_per_year",
+    "name": "Dry Spell (>=10 days/yr)",
+    "category": "Rainfall",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/dryspell_10d_per_year.png",
+    "coordinates": [
+      [
+        77.5126,
+        22.61451
+      ],
+      [
+        86.8901,
+        22.61451
+      ],
+      [
+        86.8901,
+        17.52451
+      ],
+      [
+        77.5126,
+        17.52451
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "default_visible": false,
+    "cogUrl": "../Raster/COG/dryspell_10d_per_year.tif",
+    "description": "Styled rainfall raster (Dry Spell (>=10 days/yr)) rendered from dryspell_10d_per_year.qml (COG available).",
+    "legend": {
+      "items": [
+        {
+          "label": "0.3431 to 0.8487",
+          "color": "#fee9ca"
+        },
+        {
+          "label": "0.8487 to 1.354",
+          "color": "#f98254"
+        },
+        {
+          "label": "1.354 to 1.86",
+          "color": "#930000"
+        }
+      ]
+    }
   }
 ];
