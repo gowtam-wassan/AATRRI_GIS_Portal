@@ -1045,34 +1045,129 @@ export const LOCAL_LAYERS = [
     "category": "Hydrogeology & Geology",
     "type": "vector",
     "geometryType": "polygon",
-    "url": "data/Vector/Geology.geojson",
-    "description": "Geological supergroups styled from Geology.qml.",
+    "url": "data/Vector/Geology.geojson?v=9",
+    "description": "Geological formations styled from Geology.qml (index_).",
     "default_visible": false,
     "opacity": 0.55,
     "crs": "EPSG:4326",
     "style": {
       "mode": "categorized",
-      "property": "supergroup",
+      "property": "index_",
       "categories": [
+        {
+          "value": "ACID  INTRUSIVE / GRANITE / GRANODIORITE",
+          "label": "ACID  INTRUSIVE / GRANITE / GRANODIORITE",
+          "color": "#d98253"
+        },
+        {
+          "value": "AMGAON GNEISSIC COMPLEX Gp.",
+          "label": "AMGAON GNEISSIC COMPLEX Gp.",
+          "color": "#de3b7f"
+        },
+        {
+          "value": "ARKASANI GRANOPHYRE",
+          "label": "ARKASANI GRANOPHYRE",
+          "color": "#de5168"
+        },
+        {
+          "value": "BASIC INTRUSIVE",
+          "label": "BASIC INTRUSIVE",
+          "color": "#19bced"
+        },
+        {
+          "value": "DALMA Gp.",
+          "label": "DALMA Gp.",
+          "color": "#d927a1"
+        },
         {
           "value": "DECCAN TRAP",
           "label": "DECCAN TRAP",
-          "color": "#4dd672"
+          "color": "#e2cd12"
         },
         {
-          "value": "GONDWANA",
-          "label": "GONDWANA",
-          "color": "#d843b0"
+          "value": "DHALBHUM Fm. (GRAVEL BEDS)",
+          "label": "DHALBHUM Fm. (GRAVEL BEDS)",
+          "color": "#bfd159"
         },
         {
-          "value": "PENINSULAR GNEISSIC COMPLEX",
-          "label": "PENINSULAR GNEISSIC COMPLEX",
-          "color": "#6e8cef"
+          "value": "DHANJORI  Gp.",
+          "label": "DHANJORI  Gp.",
+          "color": "#36d12b"
+        },
+        {
+          "value": "GANGPUR Gp.",
+          "label": "GANGPUR Gp.",
+          "color": "#df14d5"
+        },
+        {
+          "value": "GORUMAHISANI Gp.",
+          "label": "GORUMAHISANI Gp.",
+          "color": "#88e7b3"
+        },
+        {
+          "value": "LOWER GONDWANA Gp.(BARREN MEASURE, KAMTHI, PALI Fm.)",
+          "label": "LOWER GONDWANA Gp.(BARREN MEASURE, KAMTHI, PALI Fm.)",
+          "color": "#ee7d71"
+        },
+        {
+          "value": "PENGANGA Gp.",
+          "label": "PENGANGA Gp.",
+          "color": "#11ef3d"
+        },
+        {
+          "value": "PENINSULAR GNEISSIC COMPLEX-II  (GNEISS DOMINATED)",
+          "label": "PENINSULAR GNEISSIC COMPLEX-II  (GNEISS DOMINATED)",
+          "color": "#72e2c2"
+        },
+        {
+          "value": "PENINSULAR GNEISSIC COMPLEX-II (GRANITE DOMINATED)",
+          "label": "PENINSULAR GNEISSIC COMPLEX-II (GRANITE DOMINATED)",
+          "color": "#2e55c8"
+        },
+        {
+          "value": "SAUSAR Gp.(MANSAR, JUNEWANI, SITASAONGI, LOHANGI , BICHUA Fm.)",
+          "label": "SAUSAR Gp.(MANSAR, JUNEWANI, SITASAONGI, LOHANGI , BICHUA Fm.)",
+          "color": "#6c38f0"
+        },
+        {
+          "value": "SINGHBHUM Gp.",
+          "label": "SINGHBHUM Gp.",
+          "color": "#61db24"
+        },
+        {
+          "value": "SINGHBHUM GRANITE COMPLEX Gp.",
+          "label": "SINGHBHUM GRANITE COMPLEX Gp.",
+          "color": "#368de4"
+        },
+        {
+          "value": "SULLAVAI (UNCLASFD) Gp.",
+          "label": "SULLAVAI (UNCLASFD) Gp.",
+          "color": "#e4b769"
+        },
+        {
+          "value": "TIRODI GNEISSIC COMPLEX Gp.",
+          "label": "TIRODI GNEISSIC COMPLEX Gp.",
+          "color": "#8330cc"
+        },
+        {
+          "value": "UNDIFF.FLUVIAL / AEOLIAN / COASTA & GLACIAL  SEDIMENTS",
+          "label": "UNDIFF.FLUVIAL / AEOLIAN / COASTA & GLACIAL  SEDIMENTS",
+          "color": "#5fd2d0"
+        },
+        {
+          "value": "UPPER BONAI Gp.",
+          "label": "UPPER BONAI Gp.",
+          "color": "#a0ee33"
+        },
+        {
+          "value": "UPPER GONDWANA Gp. (YERRAPALLI , TERANI , SRIPERUMPUDURF, KOTA, MALERI, Fm.Etc)",
+          "label": "UPPER GONDWANA Gp. (YERRAPALLI , TERANI , SRIPERUMPUDURF, KOTA, MALERI, Fm.Etc)",
+          "color": "#7c7ad0"
         },
         {
           "value": "NULL",
           "label": "NULL",
-          "color": "#d3a613"
+          "color": "#b137d0"
         }
       ],
       "defaultColor": "#94a3b8",
@@ -1082,23 +1177,118 @@ export const LOCAL_LAYERS = [
     "legend": {
       "items": [
         {
+          "label": "ACID  INTRUSIVE / GRANITE / GRANODIORITE",
+          "color": "#d98253",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "AMGAON GNEISSIC COMPLEX Gp.",
+          "color": "#de3b7f",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "ARKASANI GRANOPHYRE",
+          "color": "#de5168",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "BASIC INTRUSIVE",
+          "color": "#19bced",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "DALMA Gp.",
+          "color": "#d927a1",
+          "stroke": "#1e293b"
+        },
+        {
           "label": "DECCAN TRAP",
-          "color": "#4dd672",
+          "color": "#e2cd12",
           "stroke": "#1e293b"
         },
         {
-          "label": "GONDWANA",
-          "color": "#d843b0",
+          "label": "DHALBHUM Fm. (GRAVEL BEDS)",
+          "color": "#bfd159",
           "stroke": "#1e293b"
         },
         {
-          "label": "PENINSULAR GNEISSIC COMPLEX",
-          "color": "#6e8cef",
+          "label": "DHANJORI  Gp.",
+          "color": "#36d12b",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "GANGPUR Gp.",
+          "color": "#df14d5",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "GORUMAHISANI Gp.",
+          "color": "#88e7b3",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "LOWER GONDWANA Gp.(BARREN MEASURE, KAMTHI, PALI Fm.)",
+          "color": "#ee7d71",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "PENGANGA Gp.",
+          "color": "#11ef3d",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "PENINSULAR GNEISSIC COMPLEX-II  (GNEISS DOMINATED)",
+          "color": "#72e2c2",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "PENINSULAR GNEISSIC COMPLEX-II (GRANITE DOMINATED)",
+          "color": "#2e55c8",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "SAUSAR Gp.(MANSAR, JUNEWANI, SITASAONGI, LOHANGI , BICHUA Fm.)",
+          "color": "#6c38f0",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "SINGHBHUM Gp.",
+          "color": "#61db24",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "SINGHBHUM GRANITE COMPLEX Gp.",
+          "color": "#368de4",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "SULLAVAI (UNCLASFD) Gp.",
+          "color": "#e4b769",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "TIRODI GNEISSIC COMPLEX Gp.",
+          "color": "#8330cc",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "UNDIFF.FLUVIAL / AEOLIAN / COASTA & GLACIAL  SEDIMENTS",
+          "color": "#5fd2d0",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "UPPER BONAI Gp.",
+          "color": "#a0ee33",
+          "stroke": "#1e293b"
+        },
+        {
+          "label": "UPPER GONDWANA Gp. (YERRAPALLI , TERANI , SRIPERUMPUDURF, KOTA, MALERI, Fm.Etc)",
+          "color": "#7c7ad0",
           "stroke": "#1e293b"
         },
         {
           "label": "NULL",
-          "color": "#d3a613",
+          "color": "#b137d0",
           "stroke": "#1e293b"
         }
       ]

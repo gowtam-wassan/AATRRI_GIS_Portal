@@ -2,12 +2,12 @@
  * Main application bootstrap for the Geospatial Web GIS Portal.
  */
 
-import { checkHealth } from "./api.js?v=7";
+import { checkHealth } from "./api.js?v=9";
 import { AreaSelectionManager } from "./area-selection.js";
 import { initBasemapSwitcher } from "./basemaps.js";
 import { DrawingManager } from "./drawing.js";
 import { initExportPanel } from "./export.js?v=8";
-import { LayerCatalog } from "./layer-catalog.js?v=7";
+import { LayerCatalog } from "./layer-catalog.js?v=9";
 import { LayerManager } from "./layer-manager.js";
 import { LocationFilter } from "./location-filter.js";
 import { initMap } from "./map.js";
@@ -122,6 +122,7 @@ function formatFeaturePopup(layerId, props) {
     add("Formation", "formation");
     add("Age", "age");
   } else if (layerId.includes("geology")) {
+    add("Index / Unit", "index_");
     add("Supergroup", "supergroup");
     add("Group", "group_");
     add("Stratigraphy", "stratigrap_new");
