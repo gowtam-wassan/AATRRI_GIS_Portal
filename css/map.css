@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Map Stage, Toolbars, Coordinate Readout & Task Drawer
+   ========================================================================== */
+
+.map-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background-color: #e5e8ec;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Top-Left Map Toolbar */
+.map-toolbar--top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.basemap-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.basemap-control svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+}
+
+.basemap-control select {
+  border: none;
+  background: transparent;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.basemap-control select:focus {
+  outline: none;
+}
+
+/* Drawing Controls */
+.draw-controls {
+  display: inline-flex;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  border: none;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.tool-btn:last-child {
+  border-right: none;
+}
+
+.tool-btn:hover {
+  background-color: var(--color-bg);
+}
+
+.tool-btn--active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.tool-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Coordinate & AOI Readout */
+.map-readout {
+  position: absolute;
+  bottom: 36px;
+  left: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  background-color: rgba(24, 36, 76, 0.88);
+  color: var(--color-white);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+.aoi-badge {
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-sand);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Map Reset Button */
+.map-reset-btn {
+  position: absolute;
+  top: 120px;
+  right: 10px;
+  z-index: 10;
+  width: 29px;
+  height: 29px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.map-reset-btn:hover {
+  background-color: #f2f2f2;
+}
+
+.map-reset-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Task Drawer */
+.task-drawer {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100% - 24px));
+  max-height: 260px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-drawer__header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+}
+
+.task-drawer__body {
+  padding: 10px 12px;
+  overflow-y: auto;
+}
+

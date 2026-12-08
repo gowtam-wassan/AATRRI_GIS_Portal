@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AATRRI Geospatial Web GIS Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+
+  <!-- MapLibre GL JS (Local Self-Hosted) -->
+  <link rel="stylesheet" href="assets/vendor/maplibre-gl.css" />
+  <!-- Modular Portal CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/layers.css" />
+  <link rel="stylesheet" href="css/legend.css" />
+  <link rel="stylesheet" href="css/export.css" />
+</head>
+
+<body>
+  <div id="app" class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar__brand">
+        <button id="btn-toggle-sidebar" class="icon-btn" type="button" aria-label="Toggle layer catalogue"
+          title="Toggle layer catalogue">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="brand-logo" aria-hidden="true">
+          <i data-lucide="globe"></i>
+        </div>
+        <span class="brand-title">AATRRI GIS Portal</span>
+      </div>
+
+      <div class="top-bar__search">
+        <i data-lucide="search" class="search-icon"></i>
+        <input id="global-search-input" type="search" placeholder="Search layers, assets, or categories..."
+          aria-label="Search layers and assets" />
+      </div>
+
+      <div class="top-bar__actions">
+        <div id="connection-status" class="status-pill status-pill--checking" role="status" aria-live="polite"
+          title="Local data status">
+          <span class="status-dot"></span>
+          <span id="connection-status-text">Checking...</span>
+        </div>
+
+        <button id="btn-toggle-tasks" class="icon-btn" type="button" aria-label="Toggle export tasks panel"
+          title="Export Tasks">
+          <i data-lucide="list-checks"></i>
+        </button>
+
+        <button id="btn-help" class="icon-btn" type="button" aria-label="Help and documentation" title="Help">
+          <i data-lucide="help-circle"></i>
+        </button>
+
+        <button id="btn-toggle-right-panel" class="icon-btn" type="button"
+          aria-label="Toggle inspector and export panel" title="Toggle Inspector / Export">
+          <i data-lucide="sliders-horizontal"></i>
+        </button>
+
+        <div class="user-placeholder" title="Account (local mode)">
+          <i data-lucide="user"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT SIDEBAR -->
+      <aside id="left-sidebar" class="sidebar sidebar--left" aria-label="Asset Catalogue">
+        <div class="panel-header">
+          <h2 class="panel-title">Asset Catalogue</h2>
+          <button id="btn-reload-catalog" class="icon-btn icon-btn--sm" type="button" title="Reload catalogue"
+            aria-label="Reload catalogue">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+        </div>
+
+        <div class="sidebar-search">
+          <input id="sidebar-search-input" type="search" placeholder="Filter layers..."
+            aria-label="Filter layers in catalogue" />
+        </div>
+
+        <!-- Location Filter Panel (State, District, Block, Village from AATRRI_Village.geojson) -->
+        <section class="location-filter-panel" aria-label="Location Filter">
+          <div class="filter-header">
+            <h3 class="filter-title">Location Filter</h3>
+            <button id="btn-reset-filters" class="filter-reset-btn" type="button" title="Reset location filters">
+              Reset
+            </button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="filter-field">
+              <label for="filter-state">State</label>
+              <select id="filter-state" class="filter-select" aria-label="Filter by State">
+                <option value="">All States</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-district">District</label>
+              <select id="filter-district" class="filter-select" aria-label="Filter by District">
+                <option value="">All Districts</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-block">Block</label>
+              <select id="filter-block" class="filter-select" aria-label="Filter by Block">
+                <option value="">All Blocks</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filter-village">Village</label>
+              <select id="filter-village" class="filter-select" aria-label="Filter by Village">
+                <option value="">All Villages</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="filter-summary" class="filter-summary">Loading villages...</div>
+        </section>
+
+        <div id="layer-catalog-container" class="catalog-tree">
+          <div class="empty-state">
+            <p>Connecting to catalogue...</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN MAP AREA -->
+      <main class="map-stage" aria-label="Interactive Map">
+        <div id="map" class="map-canvas"></div>
+
+        <!-- Top-left map toolbar (Basemap & Drawing) -->
+        <div class="map-toolbar map-toolbar--top-left">
+          <div class="basemap-control">
+            <label for="basemap-select" class="sr-only">Basemap</label>
+            <i data-lucide="map"></i>
+            <select id="basemap-select" aria-label="Select basemap">
+              <option value="google_satellite" selected>Google Satellite</option>
+              <option value="google_hybrid">Google Hybrid (Labels)</option>
+              <option value="esri_satellite">Satellite Imagery (Esri)</option>
+              <option value="osm_standard">OpenStreetMap Standard</option>
+              <option value="carto_positron">CartoDB Positron</option>
+              <option value="opentopomap">OpenTopoMap</option>
+            </select>
+          </div>
+
+          <div class="draw-controls" role="group" aria-label="AOI Drawing Tools">
+            <button id="btn-draw-polygon" class="tool-btn" type="button" title="Draw Polygon AOI">
+              <i data-lucide="pentagon"></i>
+            </button>
+            <button id="btn-draw-rect" class="tool-btn" type="button" title="Draw Rectangle AOI">
+              <i data-lucide="square"></i>
+            </button>
+            <button id="btn-draw-line" class="tool-btn" type="button" title="Draw Line">
+              <i data-lucide="minus"></i>
+            </button>
+            <button id="btn-draw-point" class="tool-btn" type="button" title="Draw Point">
+              <i data-lucide="map-pin"></i>
+            </button>
+            <button id="btn-clear-draw" class="tool-btn" type="button" title="Clear Drawings">
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom-left coordinate & AOI readout -->
+        <div class="map-readout">
+          <span id="coord-display">Lon: -- , Lat: --</span>
+          <span id="aoi-area-display" class="aoi-badge hidden">AOI: --</span>
+        </div>
+
+        <!-- Map reset button -->
+        <button id="btn-reset-map" class="map-reset-btn" type="button" title="Reset map view"
+          aria-label="Reset map view">
+          <i data-lucide="compass"></i>
+        </button>
+
+        <!-- BOTTOM FLOATING TASK PANEL -->
+        <section id="task-drawer" class="task-drawer hidden" aria-label="Export Tasks and Downloads">
+          <div class="task-drawer__header">
+            <h3>Export Tasks &amp; Downloads</h3>
+            <button id="btn-close-tasks" class="icon-btn icon-btn--sm" type="button" aria-label="Close tasks panel">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div id="task-list" class="task-drawer__body">
+            <p class="muted-text">No export tasks submitted yet.</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT PANEL -->
+      <aside id="right-panel" class="sidebar sidebar--right" aria-label="Layer Inspector and Export">
+        <div class="panel-tabs" role="tablist">
+          <button class="panel-tab panel-tab--active" data-tab="inspector" role="tab" aria-selected="true">
+            Layer &amp; Legend
+          </button>
+          <button class="panel-tab" data-tab="export" role="tab" aria-selected="false">
+            Export
+          </button>
+        </div>
+
+        <!-- Inspector & Legend Tab -->
+        <div id="tab-inspector" class="tab-content tab-content--active">
+          <section class="inspector-section">
+            <h3 class="section-heading">Active Layer</h3>
+            <div id="active-layer-info" class="info-card">
+              <p class="muted-text">Select a layer from the catalogue to view details and adjust opacity.</p>
+            </div>
+          </section>
+
+          <section class="inspector-section">
+            <h3 class="section-heading">Legend</h3>
+            <div id="legend-container" class="legend-card">
+              <p class="muted-text">No active layer legends.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Export Tab -->
+        <div id="tab-export" class="tab-content">
+          <div id="export-panel-container" class="export-panel">
+            <p class="muted-text">Export controls will be enabled in Phase 6.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts: MapLibre, Lucide Icons (Local), and App ES Modules -->
+  <script>
+    if (window.location.protocol === "file:") {
+      document.addEventListener("DOMContentLoaded", function () {
+        var mapEl = document.getElementById("map");
+        if (mapEl) {
+          mapEl.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#18244c;background:#f4f5f7;">' +
+            '<div style="max-width:480px;background:#fff;padding:24px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);">' +
+            '<h3 style="margin-top:0;">Local HTTP Server Required</h3>' +
+            '<p>Browsers block ES modules and GeoJSON <code>fetch()</code> when opening <code>index.html</code> directly via <code>file://</code>.</p>' +
+            '<p>Please open the portal via the local server URL:<br><a href="http://127.0.0.1:8080/Frontend/index.html" style="color:#2563eb;font-weight:600;">http://127.0.0.1:8080/Frontend/index.html</a></p>' +
+            "</div></div>";
+        }
+      });
+    }
+  </script>
+  <script src="assets/vendor/maplibre-gl.js"></script>
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

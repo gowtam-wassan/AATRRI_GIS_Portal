@@ -1,0 +1,382 @@
+[
+  {
+    "id": "lulc",
+    "name": "LULC (Land Use / Land Cover)",
+    "category": "Land Cover & Degradation",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/lulc.png",
+    "coordinates": [
+      [
+        77.512576,
+        22.614535
+      ],
+      [
+        86.890406,
+        22.614535
+      ],
+      [
+        86.890406,
+        17.525961
+      ],
+      [
+        77.512576,
+        17.525961
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "Water",
+          "color": "#419bdf"
+        },
+        {
+          "label": "Trees",
+          "color": "#397d49"
+        },
+        {
+          "label": "Grass",
+          "color": "#88b053"
+        },
+        {
+          "label": "Flooded vegetation",
+          "color": "#7a87c6"
+        },
+        {
+          "label": "Crops",
+          "color": "#e49635"
+        },
+        {
+          "label": "Shrub and scrub",
+          "color": "#dfc35a"
+        },
+        {
+          "label": "Built area",
+          "color": "#c4281b"
+        },
+        {
+          "label": "Bare ground",
+          "color": "#a59b8f"
+        },
+        {
+          "label": "Snow and ice",
+          "color": "#b39fe1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "land_degradation",
+    "name": "Land Degradation",
+    "category": "Land Cover & Degradation",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/land_degradation.png",
+    "coordinates": [
+      [
+        77.512379,
+        22.614793
+      ],
+      [
+        86.890511,
+        22.614793
+      ],
+      [
+        86.890511,
+        17.525909
+      ],
+      [
+        77.512379,
+        17.525909
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "1 (1.0)",
+          "color": "#440154"
+        },
+        {
+          "label": "31 (30.6)",
+          "color": "#3d4e8a"
+        },
+        {
+          "label": "63 (62.8)",
+          "color": "#218e8d"
+        },
+        {
+          "label": "95 (94.9)",
+          "color": "#5ac864"
+        },
+        {
+          "label": "127 (127.0)",
+          "color": "#fde725"
+        }
+      ]
+    }
+  },
+  {
+    "id": "soil_depth",
+    "name": "Soil Depth",
+    "category": "Soil Properties",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/soil_depth.png",
+    "coordinates": [
+      [
+        77.512275,
+        22.615119
+      ],
+      [
+        86.890908,
+        22.615119
+      ],
+      [
+        86.890908,
+        17.525431
+      ],
+      [
+        77.512275,
+        17.525431
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "5. DATA NOT AVAILABLE",
+          "color": "#808080"
+        },
+        {
+          "label": "4. Deep,Moderately deep, slightly/moderately shallow (depth>50cm)",
+          "color": "#a50026"
+        },
+        {
+          "label": "3. Shallow (25-50cm)",
+          "color": "#f46d43"
+        },
+        {
+          "label": "1. Extremely shallow (< 10cm)",
+          "color": "#fee08b"
+        },
+        {
+          "label": "2. Very shallow (10-25 cm)",
+          "color": "#abd9e9"
+        }
+      ]
+    }
+  },
+  {
+    "id": "soil_erosion",
+    "name": "Soil Erosion",
+    "category": "Soil Properties",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/soil_erosion.png",
+    "coordinates": [
+      [
+        77.512275,
+        22.615119
+      ],
+      [
+        86.890908,
+        22.615119
+      ],
+      [
+        86.890908,
+        17.525431
+      ],
+      [
+        77.512275,
+        17.525431
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "1. None to slight, slight",
+          "color": "#1a9850"
+        },
+        {
+          "label": "2. Moderate",
+          "color": "#fee08b"
+        },
+        {
+          "label": "3. Severe",
+          "color": "#f46d43"
+        },
+        {
+          "label": "4. Very severe, gullied",
+          "color": "#d73027"
+        },
+        {
+          "label": "5. DATA NOT AVAILABLE",
+          "color": "#808080"
+        }
+      ]
+    }
+  },
+  {
+    "id": "soil_productivity",
+    "name": "Soil Productivity",
+    "category": "Soil Properties",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/soil_productivity.png",
+    "coordinates": [
+      [
+        77.512275,
+        22.615119
+      ],
+      [
+        86.890908,
+        22.615119
+      ],
+      [
+        86.890908,
+        17.525431
+      ],
+      [
+        77.512275,
+        17.525431
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "1. NON PRODUCTIVE",
+          "color": "#d73027"
+        },
+        {
+          "label": "2. LOW PRODUCTIVE",
+          "color": "#fc8d59"
+        },
+        {
+          "label": "3. MODERATELY LOW PRODUCTIVE",
+          "color": "#fee08b"
+        },
+        {
+          "label": "4. MODERATELY PRODUCTIVE",
+          "color": "#91cf60"
+        },
+        {
+          "label": "5. HIGHLY PRODUCTIVE",
+          "color": "#1a9850"
+        },
+        {
+          "label": "6. DATA NOT AVAILABLE",
+          "color": "#808080"
+        }
+      ]
+    }
+  },
+  {
+    "id": "soil_slope",
+    "name": "Soil Slope",
+    "category": "Soil Properties",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/soil_slope.png",
+    "coordinates": [
+      [
+        77.512275,
+        22.615119
+      ],
+      [
+        86.890908,
+        22.615119
+      ],
+      [
+        86.890908,
+        17.525431
+      ],
+      [
+        77.512275,
+        17.525431
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "Data Not Available",
+          "color": "#808080"
+        },
+        {
+          "label": "Level to very gently sloping Nearly level (0\u20131%), very gently sloping (1\u20133%)",
+          "color": "#1a9850"
+        },
+        {
+          "label": "Gently sloping 3\u20138%",
+          "color": "#91cf60"
+        },
+        {
+          "label": "Moderately sloping 8\u201315%",
+          "color": "#ffffbf"
+        },
+        {
+          "label": "Steep sloping Moderately steep (15\u201330%), steeply sloping (above 30%)",
+          "color": "#fc8d59"
+        }
+      ]
+    }
+  },
+  {
+    "id": "soil_texture",
+    "name": "Soil Texture",
+    "category": "Soil Properties",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/soil_texture.png",
+    "coordinates": [
+      [
+        77.512275,
+        22.615119
+      ],
+      [
+        86.890908,
+        22.615119
+      ],
+      [
+        86.890908,
+        17.525431
+      ],
+      [
+        77.512275,
+        17.525431
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "legend": {
+      "items": [
+        {
+          "label": "Fine texture        Loamy clay, clay, sandy clay, silty clay",
+          "color": "#dc1010"
+        },
+        {
+          "label": "Medium texture     Loam, silt loam, silt, sandy loam",
+          "color": "#79de13"
+        },
+        {
+          "label": "Coarse texture        Loamy sand, sand",
+          "color": "#a86ee1"
+        },
+        {
+          "label": "Rocky and non soil  Rocky, other non-soil categories (built-up, waterbody)",
+          "color": "#4defef"
+        }
+      ]
+    }
+  }
+]
