@@ -2,13 +2,13 @@
  * Main application bootstrap for the Geospatial Web GIS Portal.
  */
 
-import { checkHealth } from "./api.js?v=11";
-import { AreaSelectionManager } from "./area-selection.js?v=11";
+import { checkHealth } from "./api.js?v=12";
+import { AreaSelectionManager } from "./area-selection.js?v=12";
 import { initBasemapSwitcher } from "./basemaps.js";
-import { DrawingManager } from "./drawing.js?v=11";
-import { initExportPanel } from "./export.js?v=11";
-import { LayerCatalog } from "./layer-catalog.js?v=11";
-import { LayerManager } from "./layer-manager.js?v=11";
+import { DrawingManager } from "./drawing.js?v=12";
+import { initExportPanel } from "./export.js?v=12";
+import { LayerCatalog } from "./layer-catalog.js?v=12";
+import { LayerManager } from "./layer-manager.js?v=12";
 import { LocationFilter } from "./location-filter.js";
 import { initMap } from "./map.js";
 import { showToast } from "./notifications.js";

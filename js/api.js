@@ -2,7 +2,7 @@
  * Local data & API client for the AATRRI Geospatial Web GIS Portal.
  */
 
-import { LOCAL_CATEGORIES, LOCAL_LAYERS } from "./local-layers.js?v=11";
+import { LOCAL_CATEGORIES, LOCAL_LAYERS } from "./local-layers.js?v=12";
 
 export function getApiBaseUrl() {
   return "";
