@@ -181,6 +181,12 @@
         <div class="map-readout">
           <span id="coord-display">Lon: -- , Lat: --</span>
           <span id="aoi-area-display" class="aoi-badge hidden">AOI: --</span>
+          <select id="aoi-unit-select" class="aoi-unit-select hidden" aria-label="Area unit">
+            <option value="ha" selected>Hectares (ha)</option>
+            <option value="acres">Acres (ac)</option>
+            <option value="sqkm">Sq. Km (km²)</option>
+            <option value="sqm">Sq. Meters (m²)</option>
+          </select>
         </div>
 
         <!-- Map reset button -->
@@ -263,7 +269,7 @@
   </script>
   <script src="assets/vendor/maplibre-gl.js"></script>
   <script src="assets/vendor/lucide.min.js"></script>
-  <script type="module" src="js/app.js?v=9"></script>
+  <script type="module" src="js/app.js?v=11"></script>
 </body>
 
 </html>

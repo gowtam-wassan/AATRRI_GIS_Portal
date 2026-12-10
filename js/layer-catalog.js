@@ -2,7 +2,7 @@
  * Asset catalogue tree rendering, category expand/collapse, search, and reload.
  */
 
-import { fetchLayers, reloadCatalogue } from "./api.js?v=9";
+import { fetchLayers, reloadCatalogue } from "./api.js?v=11";
 import { showToast } from "./notifications.js";
 
 export class LayerCatalog {

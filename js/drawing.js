@@ -5,6 +5,12 @@
 import { showToast } from "./notifications.js";
 
 const DRAW_SOURCE_ID = "aoi-draw-source";
+const DRAW_LAYER_IDS = [
+  "aoi-draw-fill",
+  "aoi-draw-line",
+  "aoi-draw-point",
+  "aoi-draw-vertex",
+];
 
 export class DrawingManager {
   constructor(map, areaSelection) {
@@ -28,6 +34,14 @@ export class DrawingManager {
     return this.mode !== null;
   }
 
+  bringToTop() {
+    for (const id of DRAW_LAYER_IDS) {
+      if (this.map.getLayer(id)) {
+        this.map.moveLayer(id);
+      }
+    }
+  }
+
   _initLayers() {
     const setup = () => {
       if (this.map.getSource(DRAW_SOURCE_ID)) return;
@@ -42,8 +56,8 @@ export class DrawingManager {
         source: DRAW_SOURCE_ID,
         filter: ["==", "$type", "Polygon"],
         paint: {
-          "fill-color": "#e7bc91",
-          "fill-opacity": 0.3,
+          "fill-color": "#f59e0b",
+          "fill-opacity": 0.28,
         },
       });
 
@@ -51,9 +65,10 @@ export class DrawingManager {
         id: "aoi-draw-line",
         type: "line",
         source: DRAW_SOURCE_ID,
+        filter: ["any", ["==", "$type", "Polygon"], ["==", "$type", "LineString"]],
         paint: {
-          "line-color": "#18244c",
-          "line-width": 2,
+          "line-color": "#fbbf24",
+          "line-width": 2.5,
         },
       });
 
@@ -61,14 +76,29 @@ export class DrawingManager {
         id: "aoi-draw-point",
         type: "circle",
         source: DRAW_SOURCE_ID,
-        filter: ["==", "$type", "Point"],
+        filter: ["all", ["==", "$type", "Point"], ["!=", ["get", "role"], "vertex"]],
         paint: {
-          "circle-radius": 5,
+          "circle-radius": 6,
           "circle-color": "#18244c",
           "circle-stroke-width": 2,
           "circle-stroke-color": "#ffffff",
         },
       });
+
+      this.map.addLayer({
+        id: "aoi-draw-vertex",
+        type: "circle",
+        source: DRAW_SOURCE_ID,
+        filter: ["==", ["get", "role"], "vertex"],
+        paint: {
+          "circle-radius": 5.5,
+          "circle-color": "#f59e0b",
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#ffffff",
+        },
+      });
+
+      this.bringToTop();
     };
 
     if (this.map.isStyleLoaded()) {
@@ -99,19 +129,33 @@ export class DrawingManager {
     }
   }
 
-  _updateSource(feature) {
+  _buildVertexFeatures(points) {
+    return (points || []).map((pt) => ({
+      type: "Feature",
+      properties: { role: "vertex" },
+      geometry: { type: "Point", coordinates: pt },
+    }));
+  }
+
+  _updateSource(mainFeature, vertexPoints = []) {
     const src = this.map.getSource(DRAW_SOURCE_ID);
     if (!src) return;
+    const features = [];
+    if (mainFeature) features.push(mainFeature);
+    if (vertexPoints.length) {
+      features.push(...this._buildVertexFeatures(vertexPoints));
+    }
     src.setData({
       type: "FeatureCollection",
-      features: feature ? [feature] : [],
+      features,
     });
+    this.bringToTop();
   }
 
   clear() {
     this.coords = [];
     this._setMode(null);
-    this._updateSource(null);
+    this._updateSource(null, []);
     this.areaSelection.clearAOI();
   }
 
@@ -132,7 +176,7 @@ export class DrawingManager {
           properties: {},
           geometry: { type: "Point", coordinates: pt },
         };
-        this._updateSource(feature);
+        this._updateSource(feature, []);
         this.areaSelection.setAOI(feature);
         this._setMode(null);
         return;
@@ -140,6 +184,10 @@ export class DrawingManager {
 
       if (this.mode === "rect") {
         this.coords.push(pt);
+        if (this.coords.length === 1) {
+          this._updateSource(null, this.coords);
+          return;
+        }
         if (this.coords.length === 2) {
           const [[x1, y1], [x2, y2]] = this.coords;
           const ring = [
@@ -154,7 +202,7 @@ export class DrawingManager {
             properties: {},
             geometry: { type: "Polygon", coordinates: [ring] },
           };
-          this._updateSource(feature);
+          this._updateSource(feature, ring.slice(0, 4));
           this.areaSelection.setAOI(feature);
           this._setMode(null);
         }
@@ -162,18 +210,33 @@ export class DrawingManager {
       }
 
       this.coords.push(pt);
-      if (this.mode === "line" && this.coords.length >= 2) {
-        this._updateSource({
-          type: "Feature",
-          properties: {},
-          geometry: { type: "LineString", coordinates: this.coords },
-        });
-      } else if (this.mode === "polygon" && this.coords.length >= 3) {
-        this._updateSource({
-          type: "Feature",
-          properties: {},
-          geometry: { type: "Polygon", coordinates: [[...this.coords, this.coords[0]]] },
-        });
+      if (this.mode === "line") {
+        const lineFeature =
+          this.coords.length >= 2
+            ? {
+                type: "Feature",
+                properties: {},
+                geometry: { type: "LineString", coordinates: this.coords },
+              }
+            : null;
+        this._updateSource(lineFeature, this.coords);
+      } else if (this.mode === "polygon") {
+        let previewFeature = null;
+        if (this.coords.length >= 3) {
+          previewFeature = {
+            type: "Feature",
+            properties: {},
+            geometry: { type: "Polygon", coordinates: [[...this.coords, this.coords[0]]] },
+          };
+          this.areaSelection.setAOI(previewFeature);
+        } else if (this.coords.length === 2) {
+          previewFeature = {
+            type: "Feature",
+            properties: {},
+            geometry: { type: "LineString", coordinates: this.coords },
+          };
+        }
+        this._updateSource(previewFeature, this.coords);
       }
     });
 
@@ -187,7 +250,7 @@ export class DrawingManager {
           properties: {},
           geometry: { type: "Polygon", coordinates: [[...this.coords, this.coords[0]]] },
         };
-        this._updateSource(feature);
+        this._updateSource(feature, this.coords);
         this.areaSelection.setAOI(feature);
         this._setMode(null);
       } else if (this.mode === "line" && this.coords.length >= 2) {
@@ -196,11 +259,10 @@ export class DrawingManager {
           properties: {},
           geometry: { type: "LineString", coordinates: this.coords },
         };
-        this._updateSource(feature);
+        this._updateSource(feature, this.coords);
         this.areaSelection.setAOI(feature);
         this._setMode(null);
       }
     });
   }
 }
-

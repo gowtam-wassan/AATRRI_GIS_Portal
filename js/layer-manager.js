@@ -87,12 +87,16 @@ export class LayerManager {
   }
 
   ensureVillageOnTop() {
-    const villageSublayers = [
+    const topLayers = [
       "local-layer-aatrri_villages-fill",
       "local-layer-aatrri_villages-outline",
       "local-layer-aatrri_villages-label",
+      "aoi-draw-fill",
+      "aoi-draw-line",
+      "aoi-draw-point",
+      "aoi-draw-vertex",
     ];
-    for (const id of villageSublayers) {
+    for (const id of topLayers) {
       if (this.map.getLayer(id)) {
         this.map.moveLayer(id);
       }
@@ -154,11 +158,21 @@ export class LayerManager {
       if (asset.type === "raster") {
         const addRasterToMap = () => {
           if (!this.map.getSource(sourceId)) {
-            this.map.addSource(sourceId, {
-              type: "image",
-              url: asset.url,
-              coordinates: asset.coordinates,
-            });
+            if (asset.tileUrl) {
+              this.map.addSource(sourceId, {
+                type: "raster",
+                tiles: [asset.tileUrl],
+                tileSize: 256,
+                minzoom: asset.minzoom ?? 6,
+                maxzoom: asset.maxzoom ?? 14,
+              });
+            } else {
+              this.map.addSource(sourceId, {
+                type: "image",
+                url: asset.url,
+                coordinates: asset.coordinates,
+              });
+            }
           }
 
           const rasterId = `local-layer-${asset.id}-raster`;

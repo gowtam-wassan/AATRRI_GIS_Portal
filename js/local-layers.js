@@ -1,5 +1,5 @@
 /**
- * Local Vector (GeoJSON) and Raster (QML/VAT-styled PNG overlay + COG) catalog, styles, and legend definitions.
+ * Local Vector (GeoJSON) and Raster (QML/VAT-styled PNG overlay + COG + XYZ Tiles) catalog, styles, and legend definitions.
  */
 
 export const LOCAL_CATEGORIES = [
@@ -1632,6 +1632,92 @@ export const LOCAL_LAYERS = [
     "description": "Styled raster layer (LULC (Land Use / Land Cover)) rendered from QGIS QML / VAT attribute table (COG available)."
   },
   {
+    "id": "lulc_2025_26",
+    "name": "LULC 2025–26",
+    "category": "Land Cover & Degradation",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/lulc_2025_26.png",
+    "coordinates": [
+      [
+        77.512572,
+        22.614548
+      ],
+      [
+        86.890354,
+        22.614548
+      ],
+      [
+        86.890354,
+        17.525952
+      ],
+      [
+        77.512572,
+        17.525952
+      ]
+    ],
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "default_visible": false,
+    "cogUrl": "../Raster/COG/LULC_2025_26.tif",
+    "description": "LULC 2025-26 classified raster rendered from LULC_2025_26.qml.txt (COG available).",
+    "legend": {
+      "items": [
+        {
+          "label": "Built Up",
+          "color": "#ff0000"
+        },
+        {
+          "label": "Kharif Water",
+          "color": "#74ccf4"
+        },
+        {
+          "label": "Kharif And Rabi Water",
+          "color": "#1ca3ec"
+        },
+        {
+          "label": "Kharif And Rabi And Zaid Water",
+          "color": "#0f5e9c"
+        },
+        {
+          "label": "Crops",
+          "color": "#f1c232"
+        },
+        {
+          "label": "Trees",
+          "color": "#38761d"
+        },
+        {
+          "label": "Barren Land",
+          "color": "#a9a9a9"
+        },
+        {
+          "label": "Single Kharif Cropping",
+          "color": "#bad93e"
+        },
+        {
+          "label": "Single Non-Kharif Cropping",
+          "color": "#f59d22"
+        },
+        {
+          "label": "Double Cropping",
+          "color": "#ff9371"
+        },
+        {
+          "label": "Tripple Or Annual Or Perennial Cropping",
+          "color": "#b3561d"
+        },
+        {
+          "label": "Shrubs And Scrubs",
+          "color": "#a9a9a9"
+        }
+      ]
+    },
+    "tileUrl": "assets/tiles/lulc_2025_26/{z}/{x}/{y}.png?v=11",
+    "minzoom": 6,
+    "maxzoom": 14
+  },
+  {
     "id": "land_degradation",
     "name": "Land Degradation",
     "category": "Land Cover & Degradation",
@@ -1921,19 +2007,19 @@ export const LOCAL_LAYERS = [
           "color": "#808080"
         },
         {
-          "label": "Level to very gently sloping Nearly level (0\u20131%), very gently sloping (1\u20133%)",
+          "label": "Level to very gently sloping Nearly level (0–1%), very gently sloping (1–3%)",
           "color": "#1a9850"
         },
         {
-          "label": "Gently sloping 3\u20138%",
+          "label": "Gently sloping 3–8%",
           "color": "#91cf60"
         },
         {
-          "label": "Moderately sloping 8\u201315%",
+          "label": "Moderately sloping 8–15%",
           "color": "#ffffbf"
         },
         {
-          "label": "Steep sloping Moderately steep (15\u201330%), steeply sloping (above 30%)",
+          "label": "Steep sloping Moderately steep (15–30%), steeply sloping (above 30%)",
           "color": "#fc8d59"
         }
       ]

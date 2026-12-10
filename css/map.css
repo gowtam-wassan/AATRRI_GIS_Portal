@@ -123,6 +123,20 @@
   font-weight: 600;
 }
 
+.aoi-unit-select {
+  pointer-events: auto;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 /* Map Reset Button */
 .map-reset-btn {
   position: absolute;

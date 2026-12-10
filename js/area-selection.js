@@ -1,5 +1,5 @@
 /**
- * Area of Interest (AOI) state and approximate geodesic area calculation.
+ * Area of Interest (AOI) state, geodesic area calculation, and multi-unit display.
  */
 
 const EARTH_RADIUS_M = 6378137.0;
@@ -22,10 +22,31 @@ export function computePolygonAreaSqM(ring) {
   return Math.abs((area * EARTH_RADIUS_M * EARTH_RADIUS_M) / 2.0);
 }
 
+export function formatArea(sqm, unit) {
+  switch (unit) {
+    case "acres":
+      return `${(sqm / 4046.8564224).toFixed(2)} ac`;
+    case "sqkm":
+      return `${(sqm / 1_000_000).toFixed(3)} km²`;
+    case "sqm":
+      return `${Math.round(sqm).toLocaleString()} m²`;
+    case "ha":
+    default:
+      return `${(sqm / 10_000).toFixed(2)} ha`;
+  }
+}
+
 export class AreaSelectionManager {
   constructor() {
     this.currentFeature = null;
     this.badgeEl = document.getElementById("aoi-area-display");
+    this.unitSelectEl = document.getElementById("aoi-unit-select");
+    this.unit = this.unitSelectEl?.value || "ha";
+
+    this.unitSelectEl?.addEventListener("change", () => {
+      this.unit = this.unitSelectEl.value || "ha";
+      this.updateBadge();
+    });
   }
 
   setAOI(geojsonFeature) {
@@ -46,6 +67,7 @@ export class AreaSelectionManager {
     if (!this.badgeEl) return;
     if (!this.currentFeature || !this.currentFeature.geometry) {
       this.badgeEl.classList.add("hidden");
+      this.unitSelectEl?.classList.add("hidden");
       this.badgeEl.textContent = "AOI: --";
       return;
     }
@@ -54,16 +76,12 @@ export class AreaSelectionManager {
     this.badgeEl.classList.remove("hidden");
 
     if (geom.type === "Polygon" && geom.coordinates?.[0]) {
+      this.unitSelectEl?.classList.remove("hidden");
       const sqm = computePolygonAreaSqM(geom.coordinates[0]);
-      const sqkm = sqm / 1_000_000;
-      const label =
-        sqkm >= 1
-          ? `AOI: ${sqkm.toFixed(2)} km²`
-          : `AOI: ${(sqm / 10_000).toFixed(2)} ha`;
-      this.badgeEl.textContent = label;
+      this.badgeEl.textContent = `AOI: ${formatArea(sqm, this.unit)}`;
     } else {
+      this.unitSelectEl?.classList.add("hidden");
       this.badgeEl.textContent = `AOI: ${geom.type}`;
     }
   }
 }
-
