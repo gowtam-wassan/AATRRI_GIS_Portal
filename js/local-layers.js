@@ -1621,12 +1621,12 @@ export const LOCAL_LAYERS = [
           "color": "#a9a9a9"
         },
         {
-          "label": "Single Kharif Cropping",
+          "label": "Rainfed Cropping",
           "color": "#bad93e"
         },
         {
-          "label": "Single Non-Kharif Cropping",
-          "color": "#f59d22"
+          "label": "Irrigation Cropping",
+          "color": "#fc970aff"
         },
         {
           "label": "Double Cropping",
